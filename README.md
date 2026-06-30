@@ -5,6 +5,12 @@ writes a JSON report, and returns a non-zero **exit code** on blocking findings 
 which fails a required GitHub check and prevents merge. Severity filtering lives
 in the gate, not the model, so the policy is explicit and tunable.
 
+**What this demonstrates:** wiring an LLM into a CI pipeline as a *reliable*
+component — a JSON-schema output contract (via the Claude API's structured
+outputs), a deterministic block/pass decision the model doesn't control, and the
+exit-code conventions CI needs to act on. The kind of "after the demo works"
+plumbing that turns an agent into a production gate.
+
 ```
 gate/
   diff.py     # git diff base...HEAD  -> text
