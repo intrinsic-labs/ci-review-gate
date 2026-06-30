@@ -45,11 +45,3 @@ GATE_BASE_REF=HEAD~1 python run_gate.py   # reviews your last commit
 echo "exit: $?"                            # 0 clean, 1 blocked, 2 error
 cat review-report.json
 ```
-
-## Wire it into GitHub
-
-1. Push this repo to GitHub.
-2. Repo **Settings → Secrets and variables → Actions** → add `ANTHROPIC_API_KEY`.
-3. Open a PR — the **AI Review Gate** check runs and uploads the report artifact.
-4. (Optional) **Settings → Branches → Branch protection** → require the
-   *AI Review Gate* check, so a blocking finding actually prevents merge.
