@@ -1,0 +1,2 @@
+# Latest anthropic SDK is required for output_config.format + Opus 4.8.
+anthropic

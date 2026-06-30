@@ -1,0 +1,35 @@
+name: AI Review Gate
+
+# Runs an agent-driven review on every PR. Claude reviews the diff, the gate
+# emits a JSON report and a non-zero exit code on blocking findings, which fails
+# this required check and prevents merge.
+on:
+  pull_request:
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # need history so base_ref...HEAD resolves
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r requirements.txt
+
+      - name: Run AI review gate
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GATE_BASE_REF: origin/${{ github.base_ref }}
+          GATE_FAIL_ON: high
+        run: python run_gate.py
+
+      - name: Upload review report
+        if: always()              # publish the report even when the gate fails
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-report
+          path: review-report.json
